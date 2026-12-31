@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<title>Galaxy Watch9 40mm — Screen Size Simulator</title>
+<style>
+  :root { color-scheme: dark; --diameter: 33mm; --scale: 1; --bg:#090b10; --muted:#a9afbd; --white:#f7f8fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100svh; background:radial-gradient(ellipse at 50% 32%,#202632 0,#10141c 38%,#080a0f 78%); color:var(--white); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; display:flex; flex-direction:column; align-items:center; padding:22px 14px 28px; }
+  header { text-align:center; max-width:540px; }
+  h1 { font-size:clamp(20px,5vw,27px); margin:0 0 5px; letter-spacing:-.5px; }
+  .sub { color:var(--muted); font-size:13px; line-height:1.45; margin:0; }
+  .stage { width:100%; display:flex; justify-content:center; align-items:center; padding:26px 0 20px; }
+  .watch { width:calc(var(--diameter) * var(--scale)); height:calc(var(--diameter) * var(--scale)); min-width:1px; min-height:1px; border-radius:50%; padding:2.2%; background:linear-gradient(135deg,#777e89,#171b22 24%,#555d68 50%,#11151b 76%,#818994); box-shadow:0 18px 48px #0009, inset 0 0 0 1px #c4cbd544; position:relative; flex:none; }
+  .screen { width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative; background:#000; border:1px solid #252a33; }
+  .screen::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; box-shadow:inset 0 0 13px #000b; }
+  .view { display:none; width:100%; height:100%; position:relative; padding:12% 10% 10%; text-align:center; }
+  .view.active { display:flex; flex-direction:column; align-items:center; }
+  .topline { width:100%; display:flex; justify-content:space-between; align-items:center; color:#c7ceda; font-size:clamp(5px,1.55vw,8px); font-weight:650; }
+  .watchtime { font-size:clamp(22px,7.5vw,40px); font-weight:650; line-height:1.02; letter-spacing:-1.2px; margin-top:8%; }
+  .date { color:#c9cfdb; font-size:clamp(7px,2.1vw,11px); margin-top:4%; }
+  .wallpaper { position:absolute; width:115%; height:43%; left:-7%; bottom:2%; background:radial-gradient(ellipse at 28% 78%,#0876e9 0 20%,transparent 48%),radial-gradient(ellipse at 75% 75%,#3434c9 0 22%,transparent 52%),linear-gradient(145deg,transparent 20%,#092e68 55%,#080b1a 80%); filter:blur(1px); opacity:.85; border-radius:50%; }
+  .face-content { position:relative; z-index:1; width:100%; }
+  .dots { display:flex; gap:4px; margin-top:auto; padding-bottom:1%; }
+  .dots i { width:4px;height:4px;border-radius:50%;background:#d5deef;opacity:.65; }
+  .section-title { font-size:clamp(8px,2.4vw,12px); font-weight:700; margin:9% 0 5%; }
+  .metric-row { display:flex; width:100%; justify-content:space-around; align-items:center; margin-top:5%; }
+  .metric { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .metric .ico { font-size:clamp(13px,4.2vw,21px); }
+  .metric strong { font-size:clamp(12px,3.8vw,19px); }
+  .metric small { font-size:clamp(5px,1.5vw,8px); color:#aeb8c8; }
+  .rings { width:38%; aspect-ratio:1; border-radius:50%; border:4px solid #16c78b; border-right-color:#2478ec; border-bottom-color:#f04464; transform:rotate(-35deg); margin:6% auto 1%; box-shadow:0 0 10px #00aaff22; }
+  .notification { width:100%; text-align:left; background:#171b23; border-radius:13px; padding:7% 8%; margin-top:5%; font-size:clamp(7px,2vw,10px); line-height:1.35; }
+  .notification b { color:#66c6ff; font-weight:650; }
+  .notification p { margin:4px 0 0; font-size:1.15em; }
+  .music-note { font-size:clamp(20px,7vw,35px); color:#a78bfa; margin-top:9%; }
+  .track { font-size:clamp(9px,2.7vw,14px); font-weight:650; margin-top:5%; }
+  .artist { color:#aeb8c8; font-size:clamp(7px,2vw,10px); margin-top:2%; }
+  .controls { display:flex; width:100%; justify-content:space-around; align-items:center; margin-top:12%; font-size:clamp(13px,4vw,20px); }
+  .play { background:#252b38; width:34%; aspect-ratio:1; border-radius:50%; display:grid;place-items:center; font-size:clamp(18px,5vw,26px); }
+  .progress { width:100%; height:4px; background:#333b49; border-radius:5px; margin-top:auto; margin-bottom:8%; overflow:hidden; }
+  .progress span { display:block;width:42%;height:100%;background:#4c8dff; }
+  .app-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8%; width:100%; margin:auto 0; }
+  .app { aspect-ratio:1; border-radius:50%; display:grid;place-items:center; font-size:clamp(13px,4.2vw,21px); background:#1c2532; }
+  .app:nth-child(1){background:#05a879}.app:nth-child(2){background:#1685df}.app:nth-child(3){background:#0b9b9a}.app:nth-child(4){background:#f3f4f6;color:#222}.app:nth-child(5){background:#e83c83}.app:nth-child(6){background:#3a526b}
+  .quick-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:8%;width:100%;margin:auto 0; }
+  .quick { aspect-ratio:1;border-radius:50%;background:#202632;display:grid;place-items:center;font-size:clamp(12px,3.8vw,19px); }
+  .quick.on { background:#147ee7; }
+  .bottom-nav { display:flex; gap:7px; margin-top:14px; }
+  .bottom-nav button { border:1px solid #3a414d; background:#171c25;color:#e8edf6;border-radius:999px;padding:8px 12px;font-size:12px; }
+  .bottom-nav button[aria-pressed="true"] { background:#e8edf6;color:#10141b;border-color:#e8edf6; }
+  .panel { width:min(100%,440px); background:#141923dd; border:1px solid #303744; border-radius:16px; padding:14px; margin-top:14px; }
+  .panel h2 { font-size:14px;margin:0 0 9px; }
+  .calrow { display:flex;align-items:center;gap:10px; }
+  input[type=range] { flex:1; accent-color:#8ab4ff; min-width:0; }
+  output { min-width:54px;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:#dce5f4; }
+  .hint { color:#aeb8c8;font-size:11px;line-height:1.5;margin:9px 0 0; }
+  .measure { width:33mm; height:2px; background:#f3f5fa; margin:12px auto 4px; position:relative; }
+  .measure::before,.measure::after { content:"";position:absolute;top:-4px;height:10px;width:1px;background:#f3f5fa; }
+  .measure::before{left:0}.measure::after{right:0}
+  .measure-label { text-align:center;font-size:10px;color:#c2cad7; }
+  .note { max-width:440px;text-align:center;color:#8f99a9;font-size:10px;line-height:1.5;margin-top:12px; }
+  @media (min-width:600px) { body{justify-content:flex-start}.stage{padding-top:34px}.panel{margin-top:18px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Galaxy Watch9 · 40mm</h1>
+  <p class="sub">Interactive screen-size preview · 1.3-inch circular display · approx. 33mm across</p>
+</header>
+<main class="stage" aria-label="Watch display preview">
+  <div class="watch"><div class="screen">
+    <section class="view active" id="face" aria-label="Watch face">
+      <div class="wallpaper"></div><div class="face-content">
+        <div class="topline"><span>▣ 85%</span><span>ᛒ</span></div>
+        <div class="watchtime" id="clock">09:38</div>
+        <div class="date">WED, DEC 31</div>
+      </div><div class="dots"><i></i><i></i><i></i></div>
+    </section>
+    <section class="view" id="health" aria-label="Health dashboard">
+      <div class="topline"><span>ACTIVITY</span><span>⋮</span></div><div class="section-title">Today's activity</div>
+      <div class="rings"></div>
+      <div class="metric-row"><div class="metric"><span class="ico">👟</span><strong>6,240</strong><small>STEPS</small></div><div class="metric"><span class="ico">♥</span><strong>72</strong><small>BPM</small></div></div>
+      <div class="metric-row"><div class="metric"><span class="ico">🔥</span><strong>320</strong><small>CAL</small></div><div class="metric"><span class="ico">◷</span><strong>8.2</strong><small>HOURS</small></div></div>
+    </section>
+    <section class="view" id="notifications" aria-label="Notifications">
+      <div class="topline"><span>NOTIFICATIONS</span><span>•••</span></div>
+      <div class="notification"><b>● Messages · now</b><p>Let's catch up later 👍</p></div>
+      <div class="notification"><b>✉ Gmail · 5m</b><p>Project update — review requested</p></div>
+      <div class="notification"><b>☀ Weather · 18m</b><p>Warm and partly cloudy today</p></div>
+    </section>
+    <section class="view" id="music" aria-label="Music controls">
+      <div class="topline"><span>NOW PLAYING</span><span>♫</span></div>
+      <div class="music-note">♫</div><div class="track">Over the Horizon</div><div class="artist">Samsung</div>
+      <div class="controls"><span>◀◀</span><div class="play">▶</div><span>▶▶</span></div>
+      <div class="progress"><span></span></div>
+    </section>
+    <section class="view" id="apps" aria-label="Apps grid">
+      <div class="topline"><span>APPS</span><span>⌕</span></div>
+      <div class="app-grid"><div class="app">☎</div><div class="app">●</div><div class="app">♥</div><div class="app">▶</div><div class="app">✿</div><div class="app">⚙</div><div class="app">☁</div><div class="app">➤</div><div class="app">▣</div></div>
+    </section>
+    <section class="view" id="quick" aria-label="Quick settings">
+      <div class="topline"><span>QUICK SETTINGS</span><span>85%</span></div>
+      <div class="quick-grid"><div class="quick on">◉</div><div class="quick">ᛒ</div><div class="quick">▤</div><div class="quick">✈</div><div class="quick">▣</div><div class="quick">⚙</div></div>
+    </section>
+  </div></div>
+</main>
+<nav class="bottom-nav" aria-label="Choose watch screen">
+  <button data-view="face" aria-pressed="true">Watch face</button>
+  <button data-view="health" aria-pressed="false">Health</button>
+  <button data-view="notifications" aria-pressed="false">Alerts</button>
+  <button data-view="music" aria-pressed="false">Music</button>
+  <button data-view="apps" aria-pressed="false">Apps</button>
+  <button data-view="quick" aria-pressed="false">Settings</button>
+</nav>
+<section class="panel" aria-label="Physical size calibration">
+  <h2>Screen size calibration</h2>
+  <div class="calrow"><label for="scale">Adjust diameter</label><input id="scale" type="range" min="0.65" max="1.8" step="0.01" value="1"><output id="scaleOut">33.0 mm</output></div>
+  <div class="measure"></div><div class="measure-label">Reference line: 33 mm</div>
+  <p class="hint">For a true 1:1 preview, place a ruler against the screen and adjust the slider until the watch's outer display circle measures 33mm across. Once calibrated, leave the slider there. Browser/device pixel-density settings mean CSS millimetres are only an initial estimate.</p>
+</section>
+<p class="note">The real Watch9 display is circular with a 33mm-class active display area. This is an interface and size approximation, not an exact Samsung software replica.</p>
+<script>
+  const buttons = [...document.querySelectorAll('.bottom-nav button')];
+  const views = [...document.querySelectorAll('.view')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    views.forEach(v => v.classList.toggle('active', v.id === button.dataset.view));
+  }));
+  const slider = document.getElementById('scale');
+  const out = document.getElementById('scaleOut');
+  function updateScale() {
+    const factor = Number(slider.value);
+    document.documentElement.style.setProperty('--scale', factor);
+    out.value = (33 * factor).toFixed(1) + ' mm';
+  }
+  slider.addEventListener('input', updateScale);
+  updateScale();
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false});
+  }
+  updateClock(); setInterval(updateClock, 15000);
+</script>
+</body>
+</html>
