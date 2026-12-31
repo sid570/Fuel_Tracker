@@ -3,146 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b10">
-<title>Galaxy Watch9 40mm — Screen Size Simulator</title>
+<meta name="theme-color" content="#080a0f">
+<title>Galaxy Watch9 40mm — 1:1 Screen Simulator</title>
 <style>
-  :root { color-scheme: dark; --diameter: 33mm; --scale: 1; --bg:#090b10; --muted:#a9afbd; --white:#f7f8fb; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100svh; background:radial-gradient(ellipse at 50% 32%,#202632 0,#10141c 38%,#080a0f 78%); color:var(--white); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; display:flex; flex-direction:column; align-items:center; padding:22px 14px 28px; }
-  header { text-align:center; max-width:540px; }
-  h1 { font-size:clamp(20px,5vw,27px); margin:0 0 5px; letter-spacing:-.5px; }
-  .sub { color:var(--muted); font-size:13px; line-height:1.45; margin:0; }
-  .stage { width:100%; display:flex; justify-content:center; align-items:center; padding:26px 0 20px; }
-  .watch { width:calc(var(--diameter) * var(--scale)); height:calc(var(--diameter) * var(--scale)); min-width:1px; min-height:1px; border-radius:50%; padding:2.2%; background:linear-gradient(135deg,#777e89,#171b22 24%,#555d68 50%,#11151b 76%,#818994); box-shadow:0 18px 48px #0009, inset 0 0 0 1px #c4cbd544; position:relative; flex:none; }
-  .screen { width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative; background:#000; border:1px solid #252a33; }
-  .screen::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; box-shadow:inset 0 0 13px #000b; }
-  .view { display:none; width:100%; height:100%; position:relative; padding:12% 10% 10%; text-align:center; }
-  .view.active { display:flex; flex-direction:column; align-items:center; }
-  .topline { width:100%; display:flex; justify-content:space-between; align-items:center; color:#c7ceda; font-size:clamp(5px,1.55vw,8px); font-weight:650; }
-  .watchtime { font-size:clamp(22px,7.5vw,40px); font-weight:650; line-height:1.02; letter-spacing:-1.2px; margin-top:8%; }
-  .date { color:#c9cfdb; font-size:clamp(7px,2.1vw,11px); margin-top:4%; }
-  .wallpaper { position:absolute; width:115%; height:43%; left:-7%; bottom:2%; background:radial-gradient(ellipse at 28% 78%,#0876e9 0 20%,transparent 48%),radial-gradient(ellipse at 75% 75%,#3434c9 0 22%,transparent 52%),linear-gradient(145deg,transparent 20%,#092e68 55%,#080b1a 80%); filter:blur(1px); opacity:.85; border-radius:50%; }
-  .face-content { position:relative; z-index:1; width:100%; }
-  .dots { display:flex; gap:4px; margin-top:auto; padding-bottom:1%; }
-  .dots i { width:4px;height:4px;border-radius:50%;background:#d5deef;opacity:.65; }
-  .section-title { font-size:clamp(8px,2.4vw,12px); font-weight:700; margin:9% 0 5%; }
-  .metric-row { display:flex; width:100%; justify-content:space-around; align-items:center; margin-top:5%; }
-  .metric { display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .metric .ico { font-size:clamp(13px,4.2vw,21px); }
-  .metric strong { font-size:clamp(12px,3.8vw,19px); }
-  .metric small { font-size:clamp(5px,1.5vw,8px); color:#aeb8c8; }
-  .rings { width:38%; aspect-ratio:1; border-radius:50%; border:4px solid #16c78b; border-right-color:#2478ec; border-bottom-color:#f04464; transform:rotate(-35deg); margin:6% auto 1%; box-shadow:0 0 10px #00aaff22; }
-  .notification { width:100%; text-align:left; background:#171b23; border-radius:13px; padding:7% 8%; margin-top:5%; font-size:clamp(7px,2vw,10px); line-height:1.35; }
-  .notification b { color:#66c6ff; font-weight:650; }
-  .notification p { margin:4px 0 0; font-size:1.15em; }
-  .music-note { font-size:clamp(20px,7vw,35px); color:#a78bfa; margin-top:9%; }
-  .track { font-size:clamp(9px,2.7vw,14px); font-weight:650; margin-top:5%; }
-  .artist { color:#aeb8c8; font-size:clamp(7px,2vw,10px); margin-top:2%; }
-  .controls { display:flex; width:100%; justify-content:space-around; align-items:center; margin-top:12%; font-size:clamp(13px,4vw,20px); }
-  .play { background:#252b38; width:34%; aspect-ratio:1; border-radius:50%; display:grid;place-items:center; font-size:clamp(18px,5vw,26px); }
-  .progress { width:100%; height:4px; background:#333b49; border-radius:5px; margin-top:auto; margin-bottom:8%; overflow:hidden; }
-  .progress span { display:block;width:42%;height:100%;background:#4c8dff; }
-  .app-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8%; width:100%; margin:auto 0; }
-  .app { aspect-ratio:1; border-radius:50%; display:grid;place-items:center; font-size:clamp(13px,4.2vw,21px); background:#1c2532; }
-  .app:nth-child(1){background:#05a879}.app:nth-child(2){background:#1685df}.app:nth-child(3){background:#0b9b9a}.app:nth-child(4){background:#f3f4f6;color:#222}.app:nth-child(5){background:#e83c83}.app:nth-child(6){background:#3a526b}
-  .quick-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:8%;width:100%;margin:auto 0; }
-  .quick { aspect-ratio:1;border-radius:50%;background:#202632;display:grid;place-items:center;font-size:clamp(12px,3.8vw,19px); }
-  .quick.on { background:#147ee7; }
-  .bottom-nav { display:flex; gap:7px; margin-top:14px; }
-  .bottom-nav button { border:1px solid #3a414d; background:#171c25;color:#e8edf6;border-radius:999px;padding:8px 12px;font-size:12px; }
-  .bottom-nav button[aria-pressed="true"] { background:#e8edf6;color:#10141b;border-color:#e8edf6; }
-  .panel { width:min(100%,440px); background:#141923dd; border:1px solid #303744; border-radius:16px; padding:14px; margin-top:14px; }
-  .panel h2 { font-size:14px;margin:0 0 9px; }
-  .calrow { display:flex;align-items:center;gap:10px; }
-  input[type=range] { flex:1; accent-color:#8ab4ff; min-width:0; }
-  output { min-width:54px;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:#dce5f4; }
-  .hint { color:#aeb8c8;font-size:11px;line-height:1.5;margin:9px 0 0; }
-  .measure { width:33mm; height:2px; background:#f3f5fa; margin:12px auto 4px; position:relative; }
-  .measure::before,.measure::after { content:"";position:absolute;top:-4px;height:10px;width:1px;background:#f3f5fa; }
-  .measure::before{left:0}.measure::after{right:0}
-  .measure-label { text-align:center;font-size:10px;color:#c2cad7; }
-  .note { max-width:440px;text-align:center;color:#8f99a9;font-size:10px;line-height:1.5;margin-top:12px; }
-  @media (min-width:600px) { body{justify-content:flex-start}.stage{padding-top:34px}.panel{margin-top:18px} }
+:root{--scale:1;--screen:124.72px;--bg:#080a0f;--muted:#a5adbb;--ink:#f7f8fc;--blue:#1688ff}
+*{box-sizing:border-box} body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 15%,#202a39 0,#10151e 42%,#080a0f 80%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:22px 16px 36px;display:flex;align-items:center;flex-direction:column}
+header{text-align:center;max-width:560px}h1{font-size:clamp(22px,5vw,29px);letter-spacing:-.6px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.stage{width:100%;display:flex;justify-content:center;align-items:center;padding:26px 0 16px;overflow:visible}
+.watch{width:calc(var(--screen)*var(--scale));height:calc(var(--screen)*var(--scale));flex:none;border-radius:50%;padding:3px;background:linear-gradient(135deg,#aeb5bf,#333b46 18%,#080a0e 45%,#77818d 72%,#1a2029);box-shadow:0 20px 48px #000a,0 0 0 1px #c7d0dc55,inset 0 0 0 1px #ffffff55;position:relative;touch-action:pan-y;user-select:none}
+.screen{height:100%;width:100%;border-radius:50%;overflow:hidden;position:relative;background:#000;border:1px solid #252b35;isolation:isolate}.screen:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 14px #000b;z-index:5}
+.view{display:none;position:absolute;inset:0;padding:12% 10% 10%;text-align:center;align-items:center;flex-direction:column}.view.active{display:flex}.top{width:100%;display:flex;justify-content:space-between;align-items:center;color:#cbd3df;font-size:clamp(6px,1.8vw,8px);font-weight:650;letter-spacing:.2px}.time{font-size:clamp(24px,8vw,39px);font-weight:650;line-height:1;letter-spacing:-1.5px;margin-top:8%;font-variant-numeric:tabular-nums}.date{font-size:clamp(7px,2.1vw,10px);color:#c5ccda;margin-top:5%}.wall{position:absolute;z-index:-1;left:-10%;bottom:0;width:120%;height:43%;background:radial-gradient(ellipse at 25% 80%,#0878ee 0 17%,transparent 47%),radial-gradient(ellipse at 75% 82%,#3936d2 0 22%,transparent 52%),linear-gradient(145deg,transparent 12%,#0b316e 58%,#070b1c 85%);filter:blur(1px)}.face-foot{margin-top:auto;display:flex;gap:4px}.face-foot i{width:4px;height:4px;background:#dce8ff;border-radius:50%;opacity:.7}
+.heading{font-size:clamp(9px,2.6vw,12px);font-weight:700;margin:9% 0 3%}.rings{width:34%;aspect-ratio:1;border-radius:50%;border:4px solid #19d18d;border-right-color:#168bfa;border-bottom-color:#fa4968;transform:rotate(-35deg);margin:5% auto 3%;box-shadow:0 0 10px #1688ff22}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8% 4%;width:100%;margin-top:5%}.stat{display:flex;flex-direction:column;gap:1px}.stat b{font-size:clamp(12px,3.8vw,18px);font-weight:650}.stat small{font-size:clamp(5px,1.5vw,7px);color:#aab4c4;letter-spacing:.4px}.stat span{font-size:clamp(11px,3.3vw,16px)}
+.alert{width:100%;text-align:left;background:#171c25;border:1px solid #29313d;border-radius:12px;padding:7% 8%;margin-top:5%;font-size:clamp(7px,2vw,9px);line-height:1.35}.alert b{color:#71c8ff;font-weight:650}.alert p{font-size:1.12em;margin:4px 0 0;color:#f5f7fb}.music-symbol{font-size:clamp(23px,7vw,34px);color:#b39aff;margin-top:8%}.track{font-size:clamp(9px,2.7vw,13px);font-weight:650;margin-top:4%}.artist{font-size:clamp(7px,2vw,9px);color:#aab4c4;margin-top:2%}.controls{display:flex;width:100%;justify-content:space-around;align-items:center;margin-top:11%;font-size:clamp(13px,4vw,19px)}.ctrl{border:0;color:#f7f8fc;background:transparent;font-size:inherit;padding:4px;cursor:pointer}.play{border:0;background:#252d3b;color:white;width:34%;aspect-ratio:1;border-radius:50%;font-size:clamp(17px,5vw,23px);cursor:pointer}.bar{height:3px;width:100%;background:#333c4b;border-radius:5px;margin-top:auto;margin-bottom:7%;overflow:hidden}.bar span{display:block;width:42%;height:100%;background:#5b9cff}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:7%;width:100%;margin:auto 0}.app{aspect-ratio:1;border:0;border-radius:50%;display:grid;place-items:center;color:white;font-size:clamp(13px,4vw,19px);background:#263346;cursor:pointer}.app:nth-child(1){background:#08a878}.app:nth-child(2){background:#1687e8}.app:nth-child(3){background:#078f9d}.app:nth-child(4){background:#f4f5f8;color:#222}.app:nth-child(5){background:#e63c83}.app:nth-child(6){background:#3a526d}.app:nth-child(7){background:#2785d9}.app:nth-child(8){background:#2673bd}.app:nth-child(9){background:#e43b42}.app:active,.quick:active,.ctrl:active{filter:brightness(1.3)}
+.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8%;width:100%;margin:auto 0}.quick{aspect-ratio:1;border:0;border-radius:50%;background:#202733;color:white;font-size:clamp(12px,3.8vw,18px);cursor:pointer}.quick.on{background:#147ee7}.tiny{font-size:clamp(6px,1.7vw,8px);color:#aab4c4;margin-top:4%}.detail-icon{font-size:clamp(25px,8vw,38px);margin-top:12%}.detail-title{font-size:clamp(11px,3.2vw,15px);font-weight:700;margin-top:5%}.detail-copy{font-size:clamp(7px,2vw,9px);line-height:1.4;color:#c0c8d5;margin-top:5%}.back{margin-top:auto;border:1px solid #465366;background:#1c2532;color:#fff;border-radius:20px;padding:5px 12px;font-size:clamp(7px,1.8vw,9px);cursor:pointer}
+.controls-area{width:min(100%,520px);display:flex;flex-direction:column;align-items:center;gap:12px}.nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;width:100%}.nav button{border:1px solid #394352;background:#171e29;color:#e7edf7;border-radius:999px;padding:8px 11px;font-size:12px;cursor:pointer}.nav button[aria-pressed=true]{background:#eaf1fb;color:#10151d;border-color:#eaf1fb}.panel{width:100%;background:#141b26eF;border:1px solid #303b4b;border-radius:17px;padding:14px}.panel h2{font-size:14px;margin:0 0 7px}.panel p{font-size:11px;line-height:1.5;color:#b1bdcd;margin:8px 0 0}.calrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.calrow label{font-size:12px;color:#dce4f0}.calrow input{width:84px;background:#090e16;border:1px solid #465366;border-radius:8px;padding:8px;color:white;font-size:14px}.calrow button,.secondary{border:1px solid #52647a;background:#26364b;color:#fff;border-radius:9px;padding:8px 11px;font-size:12px;cursor:pointer}.cal-status{font-size:11px;color:#8fd8b3;margin-top:8px;min-height:16px}.ruler{height:18px;width:calc(var(--screen)*var(--scale));max-width:100%;margin:12px auto 2px;position:relative;border-top:2px solid #f2f5fb}.ruler:before,.ruler:after{content:"";position:absolute;top:-5px;height:9px;border-left:1px solid #f2f5fb}.ruler:before{left:0}.ruler:after{right:0}.ruler-label{text-align:center;font-size:10px;color:#cbd4e1}.foot{max-width:520px;text-align:center;color:#8f9bab;font-size:10px;line-height:1.5;margin-top:3px}.gesture-hint{font-size:10px;color:#8f9bab;text-align:center;margin-top:-5px}
+@media(max-width:370px){body{padding-left:10px;padding-right:10px}.nav{gap:5px}.nav button{padding:7px 9px;font-size:11px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Galaxy Watch9 · 40mm</h1>
-  <p class="sub">Interactive screen-size preview · 1.3-inch circular display · approx. 33mm across</p>
-</header>
-<main class="stage" aria-label="Watch display preview">
-  <div class="watch"><div class="screen">
-    <section class="view active" id="face" aria-label="Watch face">
-      <div class="wallpaper"></div><div class="face-content">
-        <div class="topline"><span>▣ 85%</span><span>ᛒ</span></div>
-        <div class="watchtime" id="clock">09:38</div>
-        <div class="date">WED, DEC 31</div>
-      </div><div class="dots"><i></i><i></i><i></i></div>
-    </section>
-    <section class="view" id="health" aria-label="Health dashboard">
-      <div class="topline"><span>ACTIVITY</span><span>⋮</span></div><div class="section-title">Today's activity</div>
-      <div class="rings"></div>
-      <div class="metric-row"><div class="metric"><span class="ico">👟</span><strong>6,240</strong><small>STEPS</small></div><div class="metric"><span class="ico">♥</span><strong>72</strong><small>BPM</small></div></div>
-      <div class="metric-row"><div class="metric"><span class="ico">🔥</span><strong>320</strong><small>CAL</small></div><div class="metric"><span class="ico">◷</span><strong>8.2</strong><small>HOURS</small></div></div>
-    </section>
-    <section class="view" id="notifications" aria-label="Notifications">
-      <div class="topline"><span>NOTIFICATIONS</span><span>•••</span></div>
-      <div class="notification"><b>● Messages · now</b><p>Let's catch up later 👍</p></div>
-      <div class="notification"><b>✉ Gmail · 5m</b><p>Project update — review requested</p></div>
-      <div class="notification"><b>☀ Weather · 18m</b><p>Warm and partly cloudy today</p></div>
-    </section>
-    <section class="view" id="music" aria-label="Music controls">
-      <div class="topline"><span>NOW PLAYING</span><span>♫</span></div>
-      <div class="music-note">♫</div><div class="track">Over the Horizon</div><div class="artist">Samsung</div>
-      <div class="controls"><span>◀◀</span><div class="play">▶</div><span>▶▶</span></div>
-      <div class="progress"><span></span></div>
-    </section>
-    <section class="view" id="apps" aria-label="Apps grid">
-      <div class="topline"><span>APPS</span><span>⌕</span></div>
-      <div class="app-grid"><div class="app">☎</div><div class="app">●</div><div class="app">♥</div><div class="app">▶</div><div class="app">✿</div><div class="app">⚙</div><div class="app">☁</div><div class="app">➤</div><div class="app">▣</div></div>
-    </section>
-    <section class="view" id="quick" aria-label="Quick settings">
-      <div class="topline"><span>QUICK SETTINGS</span><span>85%</span></div>
-      <div class="quick-grid"><div class="quick on">◉</div><div class="quick">ᛒ</div><div class="quick">▤</div><div class="quick">✈</div><div class="quick">▣</div><div class="quick">⚙</div></div>
-    </section>
-  </div></div>
-</main>
-<nav class="bottom-nav" aria-label="Choose watch screen">
-  <button data-view="face" aria-pressed="true">Watch face</button>
-  <button data-view="health" aria-pressed="false">Health</button>
-  <button data-view="notifications" aria-pressed="false">Alerts</button>
-  <button data-view="music" aria-pressed="false">Music</button>
-  <button data-view="apps" aria-pressed="false">Apps</button>
-  <button data-view="quick" aria-pressed="false">Settings</button>
-</nav>
-<section class="panel" aria-label="Physical size calibration">
-  <h2>Screen size calibration</h2>
-  <div class="calrow"><label for="scale">Adjust diameter</label><input id="scale" type="range" min="0.65" max="1.8" step="0.01" value="1"><output id="scaleOut">33.0 mm</output></div>
-  <div class="measure"></div><div class="measure-label">Reference line: 33 mm</div>
-  <p class="hint">For a true 1:1 preview, place a ruler against the screen and adjust the slider until the watch's outer display circle measures 33mm across. Once calibrated, leave the slider there. Browser/device pixel-density settings mean CSS millimetres are only an initial estimate.</p>
-</section>
-<p class="note">The real Watch9 display is circular with a 33mm-class active display area. This is an interface and size approximation, not an exact Samsung software replica.</p>
+<header><h1>Galaxy Watch9 · 40mm</h1><p class="sub">Interactive 1:1 preview of the approximately 33mm circular display area</p></header>
+<main class="stage"><div class="watch" id="watch" aria-label="Interactive watch display">
+<div class="screen" id="screen">
+<section class="view active" id="face"><div class="wall"></div><div class="top"><span>▣ 85%</span><span>ᛒ</span></div><div class="time" id="clock">09:38</div><div class="date" id="date">WED, DEC 31</div><div class="face-foot"><i></i><i></i><i></i></div></section>
+<section class="view" id="health"><div class="top"><span>ACTIVITY</span><span>•••</span></div><div class="heading">Today's activity</div><div class="rings"></div><div class="stats"><div class="stat"><span>👟</span><b>6,240</b><small>STEPS</small></div><div class="stat"><span style="color:#ff5b79">♥</span><b>72</b><small>BPM</small></div><div class="stat"><span>🔥</span><b>320</b><small>CAL</small></div><div class="stat"><span>◷</span><b>8.2</b><small>HOURS SLEEP</small></div></div></section>
+<section class="view" id="notifications"><div class="top"><span>NOTIFICATIONS</span><span>•••</span></div><div class="alert"><b>● Messages · now</b><p>Let's catch up later 👍</p></div><div class="alert"><b>✉ Gmail · 5m</b><p>Project update — review requested</p></div><div class="alert"><b>☀ Weather · 18m</b><p>Warm and partly cloudy today</p></div><div class="tiny">Swipe up to see more</div></section>
+<section class="view" id="music"><div class="top"><span>NOW PLAYING</span><span>♫</span></div><div class="music-symbol">♫</div><div class="track">Over the Horizon</div><div class="artist">Samsung</div><div class="controls"><button class="ctrl" aria-label="Previous track">◀◀</button><button class="play" id="play" aria-label="Play or pause">▶</button><button class="ctrl" aria-label="Next track">▶▶</button></div><div class="bar"><span></span></div></section>
+<section class="view" id="apps"><div class="top"><span>APPS</span><span>⌕</span></div><div class="apps"><button class="app" data-app="Phone" data-symbol="☎">☎</button><button class="app" data-app="Messages" data-symbol="●">●</button><button class="app" data-app="Samsung Health" data-symbol="♥">♥</button><button class="app" data-app="Play Store" data-symbol="▶">▶</button><button class="app" data-app="Gallery" data-symbol="✿">✿</button><button class="app" data-app="Settings" data-symbol="⚙">⚙</button><button class="app" data-app="Weather" data-symbol="☁">☁</button><button class="app" data-app="Maps" data-symbol="➤">➤</button><button class="app" data-app="YouTube Music" data-symbol="♪">♪</button></div></section>
+<section class="view" id="quick"><div class="top"><span>QUICK SETTINGS</span><span>85%</span></div><div class="quickgrid"><button class="quick on" aria-label="Wi-Fi" aria-pressed="true">◉</button><button class="quick" aria-label="Bluetooth" aria-pressed="false">ᛒ</button><button class="quick" aria-label="Flashlight" aria-pressed="false">▤</button><button class="quick" aria-label="Airplane mode" aria-pressed="false">✈</button><button class="quick" aria-label="Battery saver" aria-pressed="false">▣</button><button class="quick" aria-label="Settings" aria-pressed="false">⚙</button></div><div class="tiny">Tap a tile to toggle it</div></section>
+<section class="view" id="appdetail"><div class="top"><span>APP</span><span>•••</span></div><div class="detail-icon" id="detailIcon">☎</div><div class="detail-title" id="detailTitle">Phone</div><div class="detail-copy">This is a preview of how an app shortcut opens on the watch.</div><button class="back" id="backApps">Back to apps</button></section>
+</div></div></main>
+<div class="gesture-hint">Swipe left or right on the watch to change screens · Tap the controls</div>
+<div class="controls-area"><nav class="nav" aria-label="Watch screens"><button data-view="face" aria-pressed="true">Face</button><button data-view="health" aria-pressed="false">Health</button><button data-view="notifications" aria-pressed="false">Alerts</button><button data-view="music" aria-pressed="false">Music</button><button data-view="apps" aria-pressed="false">Apps</button><button data-view="quick" aria-pressed="false">Quick settings</button></nav>
+<section class="panel"><h2>Calibrate to true 1:1 size</h2><p>Phone and browser display scaling can make CSS millimetres inaccurate. Use a physical ruler for this one-time calibration.</p><div class="calrow"><label for="measured">Circle currently measures</label><input id="measured" type="number" inputmode="decimal" min="10" max="100" step="0.1" placeholder="e.g. 29.5"><span style="font-size:12px;color:#bdc8d7">mm</span><button id="calibrate">Calibrate</button><button class="secondary" id="reset">Reset</button></div><div class="cal-status" id="status" aria-live="polite">Not calibrated yet — default is an estimate.</div><div class="ruler" id="ruler"></div><div class="ruler-label">Reference line matches the watch circle width</div><p>Measure the outside edge of the circular screen (not the metal case). Enter that measurement above and tap Calibrate. The simulator will resize the watch to 33mm. Keep browser zoom at 100% after calibration.</p></section>
+<p class="foot">The active display is represented at approximately 33mm diameter (1.3 inches). The 40mm figure refers to the watch case size, not the screen diameter. This is an interface approximation, not an exact Samsung software replica.</p></div>
 <script>
-  const buttons = [...document.querySelectorAll('.bottom-nav button')];
-  const views = [...document.querySelectorAll('.view')];
-  buttons.forEach(button => button.addEventListener('click', () => {
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    views.forEach(v => v.classList.toggle('active', v.id === button.dataset.view));
-  }));
-  const slider = document.getElementById('scale');
-  const out = document.getElementById('scaleOut');
-  function updateScale() {
-    const factor = Number(slider.value);
-    document.documentElement.style.setProperty('--scale', factor);
-    out.value = (33 * factor).toFixed(1) + ' mm';
-  }
-  slider.addEventListener('input', updateScale);
-  updateScale();
-  function updateClock() {
-    const now = new Date();
-    document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false});
-  }
-  updateClock(); setInterval(updateClock, 15000);
+const order=['face','health','notifications','music','apps','quick'];let current='face';let playing=false;
+const views=[...document.querySelectorAll('.view')],nav=[...document.querySelectorAll('.nav button')];
+function show(id){current=id;views.forEach(v=>v.classList.toggle('active',v.id===id));nav.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===id)));}
+nav.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+let startX=0;const watch=document.getElementById('watch');watch.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});watch.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>24){let i=order.indexOf(current);if(i<0)i=4;show(order[(i+(dx<0?1:-1)+order.length)%order.length]);}},{passive:true});
+const play=document.getElementById('play');play.addEventListener('click',()=>{playing=!playing;play.textContent=playing?'Ⅱ':'▶';});
+document.querySelectorAll('.quick').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on);}));
+document.querySelectorAll('.app').forEach(b=>b.addEventListener('click',()=>{document.getElementById('detailIcon').textContent=b.dataset.symbol;document.getElementById('detailTitle').textContent=b.dataset.app;show('appdetail');}));
+document.getElementById('backApps').addEventListener('click',()=>show('apps'));
+const root=document.documentElement, measured=document.getElementById('measured'),status=document.getElementById('status');
+function applyScale(s){root.style.setProperty('--scale',s);}
+document.getElementById('calibrate').addEventListener('click',()=>{const m=Number(measured.value);if(!Number.isFinite(m)||m<10||m>100){status.textContent='Enter the measured circle diameter in millimetres (10–100).';status.style.color='#ffadad';return;}const s=33/m;applyScale(s);status.textContent=`Calibrated: ${m.toFixed(1)}mm measured → scaled to 33.0mm (${s.toFixed(3)}×).`;status.style.color='#8fd8b3';});
+document.getElementById('reset').addEventListener('click',()=>{applyScale(1);measured.value='';status.textContent='Reset to browser estimate. Measure again to calibrate.';status.style.color='#aeb8c8';});
+function tick(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});document.getElementById('date').textContent=n.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}).toUpperCase();}tick();setInterval(tick,15000);
 </script>
-</body>
-</html>
+</body></html>
